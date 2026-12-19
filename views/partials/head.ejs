@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= title %> | 管理システム</title>
+    <link rel="stylesheet" href="/public/management.css">
+</head>
+<body class="<%= theme %>">
+<header class="topbar">
+    <div class="topbar-inner">
+        <a class="brand" href="/">管理システム</a>
+        <nav aria-label="システム選択">
+            <a href="/training" class="<%= theme === 'training' ? 'active' : '' %>">トレーニング</a>
+            <a href="/concert" class="<%= theme === 'concert' ? 'active' : '' %>">コンサート</a>
+            <a href="/assignment" class="<%= theme === 'assignment' ? 'active' : '' %>">課題</a>
+        </nav>
+    </div>
+</header>
+<main class="container">

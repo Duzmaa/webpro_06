@@ -1,0 +1,45 @@
+<%- include("../partials/head", {title: "トレーニング記録管理", theme: "training"}) %>
+<a class="back" href="/">← ホームに戻る</a>
+<div class="page-heading">
+    <div>
+        <h1>トレーニング記録管理システム</h1>
+        <p class="muted">日々の運動を記録し、過去のトレーニングを確認できます。</p>
+    </div>
+    <a href="/training/new" class="button">＋ 新規登録</a>
+</div>
+<section class="panel profile">
+    <div><h2>プロフィール</h2><p>利用者名：<%= profile.name %></p></div>
+    <div><strong><%= trainings.length %> 件</strong><span class="muted">登録済みの記録</span></div>
+</section>
+<section class="panel table-panel">
+    <h2 class="table-title">トレーニング記録一覧（<%= trainings.length %> 件）</h2>
+    <% if (trainings.length === 0) { %>
+        <p class="empty">まだ登録されているデータはありません。</p>
+    <% } else { %>
+    <div class="table-scroll">
+        <table>
+            <thead><tr>
+                <th>日付</th>
+                <th>種目</th>
+                <th>重量（kg）</th>
+                <th>回数</th>
+                <th>セット数</th>
+                <th>詳細</th>
+            </tr></thead>
+            <tbody>
+            <% trainings.forEach(item => { %>
+                <tr>
+                    <td><%= item.date %></td>
+                    <td><a href="/training/<%= item.id %>"><%= item.exercise %></a></td>
+                    <td><%= item.weight %></td>
+                    <td><%= item.reps %></td>
+                    <td><%= item.sets %></td>
+                    <td><a href="/training/<%= item.id %>">詳細を見る</a></td>
+                </tr>
+            <% }); %>
+            </tbody>
+        </table>
+    </div>
+    <% } %>
+</section>
+<%- include("../partials/foot") %>

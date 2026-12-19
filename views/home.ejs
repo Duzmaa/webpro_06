@@ -1,0 +1,26 @@
+<%- include("partials/head", {title: "ホーム", theme: "home"}) %>
+<section class="home-intro">
+    <h1>管理システム</h1>
+    <p>利用するシステムを選択してください。</p>
+</section>
+<div class="system-grid">
+    <a class="system-card training-card" href="/training">
+        <span class="system-icon" aria-hidden="true"></span>
+        <h2>トレーニング記録管理</h2>
+        <p>種目・重量・回数・セット数を記録する。</p>
+        <span class="card-link">記録を開く →</span>
+    </a>
+    <a class="system-card concert-card" href="/concert">
+        <span class="system-icon" aria-hidden="true"></span>
+        <h2>コンサート情報管理</h2>
+        <p>開催日時・会場・チケット料金を管理する。</p>
+        <span class="card-link">コンサートを開く →</span>
+    </a>
+    <a class="system-card assignment-card" href="/assignment">
+        <span class="system-icon" aria-hidden="true"></span>
+        <h2>課題管理</h2>
+        <p>課題の提出期限と進捗状況を管理する。</p>
+        <span class="card-link">課題を開く →</span>
+    </a>
+</div>
+<%- include("partials/foot") %>

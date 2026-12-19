@@ -1,0 +1,39 @@
+<%- include("../partials/head", {title: "課題管理", theme: "assignment"}) %>
+<a class="back" href="/">← ホームに戻る</a>
+<div class="page-heading">
+    <div>
+        <h1>課題管理システム</h1>
+        <p class="muted">課題と提出期限を登録し、提出状況を確認できます。</p>
+    </div>
+    <a href="/assignment/new" class="button">＋ 新規登録</a>
+</div>
+<section class="panel table-panel">
+    <h2 class="table-title">課題一覧（<%= assignments.length %> 件）</h2>
+    <% if (assignments.length === 0) { %>
+        <p class="empty">まだ登録されているデータはありません。</p>
+    <% } else { %>
+    <div class="table-scroll">
+        <table>
+            <thead><tr>
+                <th>科目名</th>
+                <th>課題名</th>
+                <th>提出期限</th>
+                <th>提出状況</th>
+                <th>詳細</th>
+            </tr></thead>
+            <tbody>
+            <% assignments.forEach(item => { %>
+                <tr>
+                    <td><%= item.subject %></td>
+                    <td><a href="/assignment/<%= item.id %>"><%= item.title %></a></td>
+                    <td><%= item.deadline %></td>
+                    <td><span class="badge <%= item.status === "提出済み" ? "done" : item.status === "作業中" ? "progress" : "pending" %>"><%= item.status %></span></td>
+                    <td><a href="/assignment/<%= item.id %>">詳細を見る</a></td>
+                </tr>
+            <% }); %>
+            </tbody>
+        </table>
+    </div>
+    <% } %>
+</section>
+<%- include("../partials/foot") %>

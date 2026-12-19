@@ -1,0 +1,43 @@
+<%- include("../partials/head", {title: "コンサート情報管理", theme: "concert"}) %>
+<a class="back" href="/">← ホームに戻る</a>
+<div class="page-heading">
+    <div>
+        <h1>コンサート情報管理システム</h1>
+        <p class="muted">開催日時、会場、チケット料金などのコンサート情報を管理できます。</p>
+    </div>
+    <a href="/concert/new" class="button">＋ 新規登録</a>
+</div>
+<section class="panel table-panel">
+    <h2 class="table-title">コンサート一覧（<%= concerts.length %> 件）</h2>
+    <% if (concerts.length === 0) { %>
+        <p class="empty">まだ登録されているデータはありません。</p>
+    <% } else { %>
+    <div class="table-scroll">
+        <table>
+            <thead><tr>
+                <th>コンサート名</th>
+                <th>アーティスト名</th>
+                <th>開催日</th>
+                <th>開演時間</th>
+                <th>会場</th>
+                <th>チケット料金（円）</th>
+                <th>詳細</th>
+            </tr></thead>
+            <tbody>
+            <% concerts.forEach(item => { %>
+                <tr>
+                    <td><a href="/concert/<%= item.id %>"><%= item.name %></a></td>
+                    <td><%= item.artist %></td>
+                    <td><%= item.date %></td>
+                    <td><%= item.time %></td>
+                    <td><%= item.venue %></td>
+                    <td><%= item.price.toLocaleString('ja-JP') %></td>
+                    <td><a href="/concert/<%= item.id %>">詳細を見る</a></td>
+                </tr>
+            <% }); %>
+            </tbody>
+        </table>
+    </div>
+    <% } %>
+</section>
+<%- include("../partials/foot") %>

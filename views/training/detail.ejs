@@ -1,0 +1,23 @@
+<%- include("../partials/head", {title: "トレーニング記録詳細", theme: "training"}) %>
+<a class="back" href="/training">← 一覧に戻る</a>
+<div class="page-heading">
+    <div><h1>トレーニング記録詳細</h1><p class="muted">ID：<%= training.id %></p></div>
+</div>
+<section class="panel">
+    <dl class="details">
+        <div><dt>日付</dt><dd><%= training.date %></dd></div>
+        <div><dt>種目</dt><dd><%= training.exercise %></dd></div>
+        <div><dt>重量（kg）</dt><dd><%= training.weight %> kg</dd></div>
+        <div><dt>回数</dt><dd><%= training.reps %> 回</dd></div>
+        <div><dt>セット数</dt><dd><%= training.sets %> セット</dd></div>
+    </dl>
+    <div class="actions">
+        <a class="button" href="/training/<%= training.id %>/edit">編集する</a>
+        <form method="POST" action="/training/<%= training.id %>/delete"
+              onsubmit="return confirm('このデータを削除しますか？');">
+            <button type="submit" class="button danger">削除する</button>
+        </form>
+        <a class="button secondary" href="/training">一覧に戻る</a>
+    </div>
+</section>
+<%- include("../partials/foot") %>

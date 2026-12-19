@@ -1,0 +1,23 @@
+<%- include("../partials/head", {title: "課題詳細", theme: "assignment"}) %>
+<a class="back" href="/assignment">← 一覧に戻る</a>
+<div class="page-heading">
+    <div><h1>課題詳細</h1><p class="muted">ID：<%= assignment.id %></p></div>
+</div>
+<section class="panel">
+    <dl class="details">
+        <div><dt>科目名</dt><dd><%= assignment.subject %></dd></div>
+        <div><dt>課題名</dt><dd><%= assignment.title %></dd></div>
+        <div><dt>提出期限</dt><dd><%= assignment.deadline %></dd></div>
+        <div><dt>提出状況</dt><dd><%= assignment.status %></dd></div>
+        <div><dt>課題内容</dt><dd><%= assignment.description || "（未入力）" %></dd></div>
+    </dl>
+    <div class="actions">
+        <a class="button" href="/assignment/<%= assignment.id %>/edit">編集する</a>
+        <form method="POST" action="/assignment/<%= assignment.id %>/delete"
+              onsubmit="return confirm('このデータを削除しますか？');">
+            <button type="submit" class="button danger">削除する</button>
+        </form>
+        <a class="button secondary" href="/assignment">一覧に戻る</a>
+    </div>
+</section>
+<%- include("../partials/foot") %>

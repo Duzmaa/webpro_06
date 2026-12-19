@@ -1,0 +1,24 @@
+<%- include("../partials/head", {title: "コンサート詳細", theme: "concert"}) %>
+<a class="back" href="/concert">← 一覧に戻る</a>
+<div class="page-heading">
+    <div><h1>コンサート詳細</h1><p class="muted">ID：<%= concert.id %></p></div>
+</div>
+<section class="panel">
+    <dl class="details">
+        <div><dt>コンサート名</dt><dd><%= concert.name %></dd></div>
+        <div><dt>アーティスト名</dt><dd><%= concert.artist %></dd></div>
+        <div><dt>開催日</dt><dd><%= concert.date %></dd></div>
+        <div><dt>開演時間</dt><dd><%= concert.time %></dd></div>
+        <div><dt>会場</dt><dd><%= concert.venue %></dd></div>
+        <div><dt>チケット料金（円）</dt><dd><%= concert.price.toLocaleString('ja-JP') %> 円</dd></div>
+    </dl>
+    <div class="actions">
+        <a class="button" href="/concert/<%= concert.id %>/edit">編集する</a>
+        <form method="POST" action="/concert/<%= concert.id %>/delete"
+              onsubmit="return confirm('このデータを削除しますか？');">
+            <button type="submit" class="button danger">削除する</button>
+        </form>
+        <a class="button secondary" href="/concert">一覧に戻る</a>
+    </div>
+</section>
+<%- include("../partials/foot") %>

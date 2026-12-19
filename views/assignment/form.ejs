@@ -1,0 +1,41 @@
+<%- include("../partials/head", {title: editing ? "課題編集" : "課題新規登録", theme: "assignment"}) %>
+<a class="back" href="/assignment">← 一覧に戻る</a>
+<div class="page-heading">
+    <h1><%= editing ? "課題編集" : "課題新規登録" %></h1>
+</div>
+<section class="panel form-panel">
+    <% if (error) { %><p class="error" role="alert"><%= error %></p><% } %>
+    <form action="<%= editing ? '/assignment/' + record.id + '/edit' : '/assignment' %>" method="POST">
+        <div class="fields">
+            <div class="field">
+                <label for="subject">科目名</label>
+                <input type="text" name="subject" id="subject" value='<%= record.subject ?? "" %>'  required>
+            </div>
+            <div class="field wide">
+                <label for="title">課題名</label>
+                <input type="text" name="title" id="title" value='<%= record.title ?? "" %>'  required>
+            </div>
+            <div class="field">
+                <label for="deadline">提出期限</label>
+                <input type="date" name="deadline" id="deadline" value='<%= record.deadline ?? "" %>'  required>
+            </div>
+            <div class="field">
+                <label for="status">提出状況</label>
+                <select name="status" id="status" required>
+                    <% ["未提出", "作業中", "提出済み"].forEach(status => { %>
+                        <option value="<%= status %>" <%= record.status === status ? "selected" : "" %>><%= status %></option>
+                    <% }); %>
+                </select>
+            </div>
+            <div class="field wide">
+                <label for="description">課題内容（任意）</label>
+                <textarea name="description" id="description" rows="4"><%= record.description ?? "" %></textarea>
+            </div>
+        </div>
+        <div class="actions">
+            <button class="button" type="submit"><%= editing ? "変更を保存" : "登録する" %></button>
+            <a class="button secondary" href="<%= editing ? '/assignment/' + record.id : '/assignment' %>">キャンセル</a>
+        </div>
+    </form>
+</section>
+<%- include("../partials/foot") %>

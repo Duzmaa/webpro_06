@@ -1,0 +1,37 @@
+<%- include("../partials/head", {title: editing ? "トレーニング記録編集" : "トレーニング記録新規登録", theme: "training"}) %>
+<a class="back" href="/training">← 一覧に戻る</a>
+<div class="page-heading">
+    <h1><%= editing ? "トレーニング記録編集" : "トレーニング記録新規登録" %></h1>
+</div>
+<section class="panel form-panel">
+    <% if (error) { %><p class="error" role="alert"><%= error %></p><% } %>
+    <form action="<%= editing ? '/training/' + record.id + '/edit' : '/training' %>" method="POST">
+        <div class="fields">
+            <div class="field">
+                <label for="date">日付</label>
+                <input type="date" name="date" id="date" value='<%= record.date ?? "" %>'  required>
+            </div>
+            <div class="field wide">
+                <label for="exercise">種目</label>
+                <input type="text" name="exercise" id="exercise" value='<%= record.exercise ?? "" %>'  required>
+            </div>
+            <div class="field">
+                <label for="weight">重量（kg）</label>
+                <input type="number" name="weight" id="weight" value='<%= record.weight ?? "" %>' min="0" step="any" required>
+            </div>
+            <div class="field">
+                <label for="reps">回数</label>
+                <input type="number" name="reps" id="reps" value='<%= record.reps ?? "" %>' min="1" step="1" required>
+            </div>
+            <div class="field">
+                <label for="sets">セット数</label>
+                <input type="number" name="sets" id="sets" value='<%= record.sets ?? "" %>' min="1" step="1" required>
+            </div>
+        </div>
+        <div class="actions">
+            <button class="button" type="submit"><%= editing ? "変更を保存" : "登録する" %></button>
+            <a class="button secondary" href="<%= editing ? '/training/' + record.id : '/training' %>">キャンセル</a>
+        </div>
+    </form>
+</section>
+<%- include("../partials/foot") %>
